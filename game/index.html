@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A game for practising Python list comprehensions in the browser.">
+  <title>One-Liner · a list comprehension game</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171a2b'/%3E%3Cpath d='M12 7H7v18h5M20 7h5v18h-5' fill='none' stroke='%23ffb454' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#code">Skip to the editor</a>
+  <header class="top">
+    <h1 class="brand"><span aria-hidden="true">[</span>one-liner<span aria-hidden="true">]</span></h1>
+    <dl class="stats">
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Streak</dt><dd id="streak">0</dd></div>
+    </dl>
+    <div class="tools">
+      <button type="button" id="theme" class="ghost">Dark</button>
+      <button type="button" id="reset" class="ghost">Reset</button>
+    </div>
+  </header>
+
+  <p id="storage-note" class="notice" hidden>This browser is blocking storage, so progress lasts only until you close the page.</p>
+
+  <div id="engine" class="engine" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="engine-text">Loading Python</span>
+    <button type="button" id="retry" hidden>Try again</button>
+  </div>
+
+  <nav id="map" class="map" aria-label="Challenges"></nav>
+
+  <main id="play" hidden>
+    <section class="brief" aria-labelledby="title">
+      <p id="level" class="eyebrow"></p>
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="prompt" class="prompt"></p>
+      <h3>Input</h3>
+      <pre id="inputs" class="data" tabindex="0"></pre>
+      <h3>Expected output</h3>
+      <pre id="expected" class="data" tabindex="0"></pre>
+    </section>
+
+    <section class="work" aria-label="Your answer">
+      <div class="editor">
+        <div class="tab"><span>answer.py</span><span id="worth"></span></div>
+        <div class="code-row">
+          <span class="gutter" aria-hidden="true">&gt;&gt;&gt;</span>
+          <div class="code-box">
+            <pre id="highlight" aria-hidden="true"></pre>
+            <textarea id="code" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your Python expression" aria-describedby="keys-help" placeholder="[ ... for ... in ... ]"></textarea>
+          </div>
+        </div>
+        <div id="symbols" class="symbols" role="group" aria-label="Insert a symbol"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="run" class="primary" disabled>Run <kbd>Ctrl ↵</kbd></button>
+        <button type="button" id="hint">Hint</button>
+        <button type="button" id="solve">Show solution</button>
+        <button type="button" id="next" hidden>Next →</button>
+      </div>
+      <p id="keys-help" class="help">Ctrl+Enter (Cmd+Enter on a Mac) runs your answer.</p>
+
+      <ol id="hints" class="hints" aria-label="Hints"></ol>
+      <div id="solution" class="solution" hidden>
+        <h3>Solution</h3>
+        <pre id="solution-code" class="data" tabindex="0"></pre>
+      </div>
+      <div id="output" class="output" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="finish" class="finish" hidden>
+    <p class="big" aria-hidden="true">[ ✓ for c in challenges ]</p>
+    <h2 id="finish-title" tabindex="-1">All challenges done</h2>
+    <dl class="summary">
+      <div><dt>Score</dt><dd id="final-score"></dd></div>
+      <div><dt>Solved</dt><dd id="final-solved"></dd></div>
+      <div><dt>Solutions shown</dt><dd id="final-shown"></dd></div>
+      <div><dt>Best streak</dt><dd id="final-best"></dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" id="again" class="primary">Play again</button>
+      <button type="button" id="review">Look at the challenges</button>
+    </div>
+  </main>
+
+  <noscript><p class="notice">This game needs JavaScript.</p></noscript>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Reset all progress?</h2>
+      <p>Score, streak, hints and saved answers are deleted.</p>
+      <div class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="reset" class="primary">Reset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

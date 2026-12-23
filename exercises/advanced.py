@@ -2,8 +2,8 @@
 
 
 def square_evens_ending_in_4_or_8(numbers: list[int]) -> list[int]:
-    # x % 10 is the last digit of x
-    return [x * x if x % 10 in (4, 8) else 0 for x in numbers if x % 2 == 0]
+    # number % 10 is the last digit
+    return [number * number if number % 10 in (4, 8) else 0 for number in numbers if number % 2 == 0]
 
 
 def fruits_without_a_nor_e(fruits: list[str]) -> list[str]:
