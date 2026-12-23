@@ -4,9 +4,14 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -24,6 +29,17 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy .
-      - run: uv run pytest --cov
+      - run: uv run pytest --cov --cov-report=term-missing --cov-report=markdown:coverage.md
+      - run: cat coverage.md >> "$GITHUB_STEP_SUMMARY"
       - run: uv run basic_list_comprehensions.py
       - run: uv run exercise1_list_comprehensions.py
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv export --locked --all-groups --no-emit-project -o requirements-audit.txt
+      - run: uvx pip-audit --require-hashes --disable-pip -r requirements-audit.txt
