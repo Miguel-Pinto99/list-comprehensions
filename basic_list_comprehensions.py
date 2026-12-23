@@ -1,98 +1,132 @@
+"""Basic list comprehensions, one function per exercise."""
 
-def main_fifteen(matrix):
-    return [i[::-1] for i in matrix[::-1]]
-def main_fourteen(matrix):
-    return [[i[j] for i in matrix] for j in range(len(matrix[0]))]
-def main_thirteen(numbers,fruits):
-    return [(numbers, fruit) for name, fruit in zip(numbers, fruits)]
 
-def calcSum(number):
-    dsum = 0
-    for letter in str(number):
-        dsum += int(letter)
-    return dsum
-def main_twelve(numbers):
-    return[calcSum(i) for i in numbers if i & 1]
+def all_fruits(fruits: list[str]) -> list[str]:
+    return [fruit for fruit in fruits]
 
-def main_eleven (fruits):
-    # _ is equals to submited
-    # “Enumerate” means to mention or name things one by one in a list or series
-    # The list just returns the value in each index
-    return{fruit: [idx for _ in range(5)] for idx,fruit in enumerate(fruits)}
 
-def is_consonant(letter):
-    vowels = 'aeiou'
-    #The isalpha() method returns True if all the characters are alphabet letters (a-z).
-    #The lower() method takes no arguments and returns the lowercased strings from the given string by converting each uppercase character to lowercase.
+def fruits_with_a(fruits: list[str]) -> list[str]:
+    return [fruit for fruit in fruits if "a" in fruit]
 
-    # t.isalpha()                      True
-    # t.lower() not in vowels          True
 
-    return letter.isalpha() and letter.lower() not in vowels
-def main_ten (sentence):
-    return[x for x in sentence if is_consonant(x)]
-def main_nine(sentence):
-    return [ x if x in 'aeiou' else 'aeiou' for x in sentence]
-def main_eight(sentence):
-    return [ x for x in sentence if x in 'aeiou']
-def main_seven(numbers):
-    return [ x*x if x*x <= 25 else x for x in numbers]
-def main_six(fruits):
-    return [ x=='apple' or x=='banana' for x in fruits]
-def main_five(fruits):
-    return ['hello' for x in fruits]
-def main_four(fruits):
-    return [x if x != "banana" else "orange" for x in fruits]
+def fruits_except_apple(fruits: list[str]) -> list[str]:
+    return [fruit for fruit in fruits if fruit != "apple"]
 
-def main_three(numbers):
+
+def numbers_below_five(numbers: range) -> list[int]:
     return [x for x in numbers if x < 5]
 
-def main_two(fruits):
-    return [x for x in fruits if x != "apple"]
 
-def main_one(fruits):
-    return [x for x in fruits if "a" in x]
+def replace_banana_with_orange(fruits: list[str]) -> list[str]:
+    return [fruit if fruit != "banana" else "orange" for fruit in fruits]
 
-def main_zero(fruits):
-    return [x for x in fruits]
+
+def hello_for_each_fruit(fruits: list[str]) -> list[str]:
+    # _ is the usual name for a value that is not used
+    return ["hello" for _ in fruits]
+
+
+def is_apple_or_banana(fruits: list[str]) -> list[bool]:
+    return [fruit in ("apple", "banana") for fruit in fruits]
+
+
+def square_up_to_25(numbers: range) -> list[int]:
+    return [x * x if x * x <= 25 else x for x in numbers]
+
+
+def vowels_only(sentence: str) -> list[str]:
+    return [char for char in sentence if char in "aeiou"]
+
+
+def vowels_or_placeholder(sentence: str) -> list[str]:
+    return [char if char in "aeiou" else "aeiou" for char in sentence]
+
+
+def is_consonant(letter: str) -> bool:
+    # isalpha() is needed because spaces and punctuation are not vowels either
+    return letter.isalpha() and letter.lower() not in "aeiou"
+
+
+def consonants_only(sentence: str) -> list[str]:
+    return [char for char in sentence if is_consonant(char)]
+
+
+def repeated_index_by_fruit(fruits: list[str]) -> dict[str, list[int]]:
+    # Curly braces with "key: value" make this a dictionary comprehension
+    return {fruit: [index for _ in range(5)] for index, fruit in enumerate(fruits)}
+
+
+def digit_sum(number: int) -> int:
+    return sum(int(digit) for digit in str(number))
+
+
+def odd_digit_sums(numbers: list[int]) -> list[int]:
+    return [digit_sum(number) for number in numbers if number % 2 == 1]
+
+
+def pair_numbers_with_fruits(numbers: list[int], fruits: list[str]) -> list[tuple[int, str]]:
+    # zip() stops at the end of the shorter list
+    return [(number, fruit) for number, fruit in zip(numbers, fruits, strict=False)]
+
+
+def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    return [[row[column] for row in matrix] for column in range(len(matrix[0]))]
+
+
+def reverse_matrix(matrix: list[list[int]]) -> list[list[int]]:
+    return [row[::-1] for row in matrix[::-1]]
+
+
+def main() -> None:
+    sentence = "the rocket came back from mars"
+    fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
+    numbers = range(10)
+    big_numbers = [367, 111, 562, 945, 6726, 873]
+    matrix = [[10, 20, 30], [40, 50, 60], [70, 80, 90]]
+
+    exercises = [
+        ("zero", "return a list with all the fruits", all_fruits(fruits)),
+        ("one", "return the fruits with the letter 'a'", fruits_with_a(fruits)),
+        ("two", "return all the fruits except apple", fruits_except_apple(fruits)),
+        ("three", "return the numbers lower than 5", numbers_below_five(numbers)),
+        ("four", "replace banana with orange", replace_banana_with_orange(fruits)),
+        ("five", "return 'hello' instead of each fruit name", hello_for_each_fruit(fruits)),
+        ("six", "return whether each fruit is an apple or a banana", is_apple_or_banana(fruits)),
+        (
+            "seven",
+            "return the square of the number if the square is 25 or lower, otherwise return the number",
+            square_up_to_25(numbers),
+        ),
+        ("eight", "return only the vowels", vowels_only(sentence)),
+        (
+            "nine",
+            "keep the vowels and replace every other character with 'aeiou'",
+            vowels_or_placeholder(sentence),
+        ),
+        ("ten", "return only the consonants", consonants_only(sentence)),
+        (
+            "eleven",
+            "return a dictionary where each key is a fruit and each value is "
+            "a list with its index repeated 5 times",
+            repeated_index_by_fruit(fruits),
+        ),
+        ("twelve", "return the digit sum of each odd number", odd_digit_sums(big_numbers)),
+        (
+            "thirteen",
+            "return tuples with the number and the fruit at the same index",
+            pair_numbers_with_fruits(big_numbers, fruits),
+        ),
+        ("fourteen", "return the transposed matrix", transpose(matrix)),
+        (
+            "fifteen",
+            "return the matrix with rows and elements in reverse order",
+            reverse_matrix(matrix),
+        ),
+    ]
+
+    for number, description, result in exercises:
+        print(f"Exercise {number}: {description}. The result is: {result}")
+
 
 if __name__ == "__main__":
-
-    sentence = 'the rocket came back from mars'
-    fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
-    numbers1 = range(10)
-    numbers2 = [367, 111, 562, 945, 6726, 873]
-    matrix = [[10, 20, 30],[40, 50, 60],[70, 80, 90]]
-
-    list_zero = main_zero(fruits)
-    print(fr'Exercise zero: return a list with all the fruits in fruits. The result is : {list_zero}')
-    list_one = main_one(fruits)
-    print(fr'Exercise one: return a list with all the fruits with the letter a. The result is : {list_one}')
-    list_two = main_two(fruits)
-    print(fr'Exercise two: return a list with all the fruits excluding apple. The result is : {list_two}')
-    list_three = main_three(numbers1)
-    print(fr'Exercise three: return a list with all the number lower than 5. The result is : {list_three}')
-    list_four = main_four(fruits)
-    print(fr'Exercise four: return a list with all the fruits replacing banana for orange. The result is : {list_four}')
-    list_five = main_five(fruits)
-    print(fr'Exercise five: return a list with hello instead of the fruit names. The result is : {list_five}')
-    list_six = main_six(fruits)
-    print(fr'Exercise six: return a list return if the fruit is a apple or a banana. The result is : {list_six}')
-    list_seven = main_seven(numbers1)
-    print(fr'Exercise seven: return the square number if its lower than 25 otherwise return the number. The result is : {list_seven}')
-    list_eight = main_eight(sentence)
-    print(fr'Exercise eight: return a list with only the vowels. The result is : {list_eight}')
-    list_nine = main_nine(sentence)
-    print(fr'Exercise nine:  return a list with only the vowels and replace the consoants with aeiou. The result is : {list_nine}')
-    list_ten = main_ten(sentence)
-    print(fr'Exercise ten: return the consoants. The result is : {list_ten}')
-    list_eleven = main_eleven(fruits)
-    print(fr'Exercise eleven: return a list with dictionaries. The key are the fruits and The values is and array of 5 values with the idx. result is : {list_eleven}')
-    list_twelve = main_twelve(numbers2)
-    print(fr'Exercise twelve: return a list with the sum of all digits. The result is : {list_twelve}')
-    list_thirteen = main_thirteen(numbers2,fruits)
-    print(fr'Exercise thirteen: return a list with tupple of the numbers and fruits with same idx. The result is : {list_thirteen}')
-    list_fourteen = main_fourteen(matrix)
-    print(fr'Exercise fourteen: return a transposed matrix. The result is : {list_fourteen}')
-    list_fitheen = main_fifteen(matrix)
-    print(fr'Exercise fifteen: return a matrix but the elements are in inverted order. The result is : {list_fitheen}')
+    main()
