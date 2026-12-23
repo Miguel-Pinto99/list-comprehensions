@@ -5,7 +5,13 @@ description = "Intro and exercises with list comprehensions"
 requires-python = ">=3.10"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.8"]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.6.2",
+    "pytest>=9",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
@@ -18,3 +24,9 @@ line-length = 110
 # C416 is ignored: "[x for x in items]" is the first exercise on purpose
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "N"]
 ignore = ["C416"]
+
+[tool.uv]
+package = false
+
+[tool.coverage.run]
+omit = ["tests/*"]
