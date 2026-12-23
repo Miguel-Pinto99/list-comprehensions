@@ -2,22 +2,20 @@
 
 A browser game for practising Python list comprehensions, plus the exercise scripts it grew from.
 
-[![CI](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml) [![CodeQL](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?style=flat) ![uv](https://img.shields.io/badge/uv-managed-de5fe9?style=flat) ![Ruff](https://img.shields.io/badge/lint-Ruff-d7ff64?style=flat)
+[![CI](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml) [![CodeQL](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml)
 
 ![The game after a correct answer: challenge on the left, code editor and result on the right](docs/screenshot.png)
 
-## 🎮 How to play
+## How to play
 Each challenge shows some input data and the output you have to produce. Type one comprehension and run it with the button or Ctrl+Enter (Cmd+Enter on a Mac).
 
-- 20 challenges in 4 levels. All are list comprehensions except one dictionary comprehension
-- Real Python runs in the page through [Pyodide](https://pyodide.org)
-- Your answer is tried on several inputs, so typing the expected output does not work
-- A challenge is worth 10 to 40 points, depending on the level. Each hint costs a quarter of that
-- Solving in a row adds a bonus. A wrong answer or a shown solution ends the streak
-- Code that runs for more than 5 seconds is stopped
-- Progress is saved in the browser. The Reset button deletes it
+There are 20 challenges in 4 levels. All are list comprehensions except one dictionary comprehension. Real Python runs in the page through [Pyodide](https://pyodide.org). Your answer is tried on several inputs, so typing the expected output does not work.
 
-## 🚀 Run locally
+A challenge is worth 10 to 40 points, depending on the level, and each hint costs a quarter of that. Solving in a row adds a bonus. A wrong answer or a shown solution ends the streak.
+
+Code that runs for more than 5 seconds is stopped. Progress is saved in the browser, and the Reset button deletes it.
+
+## Run locally
 You need Git, Python 3.10 or later, a current browser and an internet connection (the page downloads Pyodide from a CDN). On macOS or Linux, type `python3` if `python` is not found.
 
 ```bash
@@ -33,7 +31,7 @@ python exercises/basic.py
 python exercises/advanced.py
 ```
 
-## 🧩 How it works
+## How it works
 ```mermaid
 flowchart LR
     data[challenges.json] --> checker[checker.py]
@@ -44,7 +42,7 @@ flowchart LR
 
 The page and the tests use the same challenges and the same checker.
 
-## ➕ Add a challenge
+## Add a challenge
 Add an entry to [`game/challenges.json`](game/challenges.json), in level order:
 
 ```json
@@ -67,7 +65,7 @@ Add an entry to [`game/challenges.json`](game/challenges.json), in level order:
 
 Then run `uv run pytest`.
 
-## 🛠️ Development
+## Development
 These commands need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
@@ -86,7 +84,7 @@ uv run --group browser playwright install chromium
 uv run --group browser pytest -m browser
 ```
 
-## ⚙️ CI/CD
+## CI/CD
 | Workflow | What it does |
 |---|---|
 | CI | Lint, types and tests on Python 3.10 and 3.14, browser tests, dependency audit |
