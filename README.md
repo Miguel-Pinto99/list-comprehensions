@@ -2,7 +2,7 @@
 
 A browser game for practising Python list comprehensions, plus the exercise scripts it grew from.
 
-[![CI](https://github.com/dr-pintas/list-comprehensions/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions/actions/workflows/ci.yml) [![CodeQL](https://github.com/dr-pintas/list-comprehensions/actions/workflows/codeql.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions/actions/workflows/codeql.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?style=flat) ![uv](https://img.shields.io/badge/uv-managed-de5fe9?style=flat) ![Ruff](https://img.shields.io/badge/lint-Ruff-d7ff64?style=flat)
+[![CI](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/ci.yml) [![CodeQL](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml/badge.svg)](https://github.com/dr-pintas/list-comprehensions-game/actions/workflows/codeql.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?style=flat) ![uv](https://img.shields.io/badge/uv-managed-de5fe9?style=flat) ![Ruff](https://img.shields.io/badge/lint-Ruff-d7ff64?style=flat)
 
 ![The game after a correct answer: challenge on the left, code editor and result on the right](docs/screenshot.png)
 
@@ -21,8 +21,8 @@ Each challenge shows some input data and the output you have to produce. Type on
 You need Git, Python 3.10 or later, a current browser and an internet connection (the page downloads Pyodide from a CDN). On macOS or Linux, type `python3` if `python` is not found.
 
 ```bash
-git clone https://github.com/dr-pintas/list-comprehensions.git
-cd list-comprehensions
+git clone https://github.com/dr-pintas/list-comprehensions-game.git
+cd list-comprehensions-game
 python -m http.server -d game 8000     # then open http://localhost:8000
 ```
 
