@@ -1,0 +1,20 @@
+[project]
+name = "list-comprehensions"
+version = "0.1.0"
+description = "Intro and exercises with list comprehensions"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# C416 is ignored: "[x for x in items]" is the first exercise on purpose
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "N"]
+ignore = ["C416"]
