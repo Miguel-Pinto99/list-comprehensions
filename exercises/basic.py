@@ -14,7 +14,7 @@ def fruits_except_apple(fruits: list[str]) -> list[str]:
 
 
 def numbers_below_five(numbers: range) -> list[int]:
-    return [x for x in numbers if x < 5]
+    return [number for number in numbers if number < 5]
 
 
 def replace_banana_with_orange(fruits: list[str]) -> list[str]:
@@ -31,7 +31,7 @@ def is_apple_or_banana(fruits: list[str]) -> list[bool]:
 
 
 def square_up_to_25(numbers: range) -> list[int]:
-    return [x * x if x * x <= 25 else x for x in numbers]
+    return [number * number if number * number <= 25 else number for number in numbers]
 
 
 def vowels_only(sentence: str) -> list[str]:

@@ -1,4 +1,4 @@
-import basic_list_comprehensions as basic
+from exercises import basic
 
 FRUITS = ["apple", "banana", "cherry", "kiwi", "mango"]
 

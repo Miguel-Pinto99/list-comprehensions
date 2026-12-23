@@ -1,7 +1,7 @@
 [project]
 name = "list-comprehensions"
 version = "0.1.0"
-description = "Intro and exercises with list comprehensions"
+description = "List comprehension exercises and a browser game to practise them"
 requires-python = ">=3.10"
 
 [dependency-groups]
@@ -12,10 +12,20 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17",
 ]
+browser = [
+    "playwright>=1.66.1",
+]
+
+[[tool.mypy.overrides]]
+# Only installed with the browser group
+module = "playwright.*"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = "-m 'not browser'"
+markers = ["browser: plays the game in a real browser, needs network access"]
 
 [tool.ruff]
 line-length = 110
