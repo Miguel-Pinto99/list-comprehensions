@@ -1,75 +1,104 @@
+"""More list comprehension exercises, one function per exercise."""
 
 
-def find_next_number(number,idx):
+def square_evens_ending_in_4_or_8(numbers: list[int]) -> list[int]:
+    # x % 10 is the last digit of x
+    return [x * x if x % 10 in (4, 8) else 0 for x in numbers if x % 2 == 0]
 
-    now_number =  str(number)[idx]
-    sum_number = 0
-    number_len = len(str(number))
 
-    for x in str(number)[idx+1:number_len]:
-        if int(x) % 2 == 0:
-            sum_number = x
-            break
+def fruits_without_a_nor_e(fruits: list[str]) -> list[str]:
+    return [fruit for fruit in fruits if "a" not in fruit and "e" not in fruit]
 
-    return int(sum_number)
 
-def main_nine(number):
+def fruits_without_both_a_and_e(fruits: list[str]) -> list[str]:
+    # ('a' and 'e') not in fruit would only test 'e': "and" returns its second string
+    return [fruit for fruit in fruits if not ("a" in fruit and "e" in fruit)]
 
-    return int(''.join([str(int(digit)+find_next_number(number,idx)) for idx, digit in enumerate(str((number)),start=0) if int(digit) % 2 == 0]))
 
-def main_eight(number):
+def fruits_without_a(fruits: list[str]) -> list[str]:
+    # 'a' and 'a' not in fruit means the same: a non-empty string is always true
+    return [fruit for fruit in fruits if "a" not in fruit]
 
-    return int(''.join([str(int(digit)+int(digit)) for idx,digit in enumerate(str((number))) if int(digit) % 2 == 0]))
 
-def main_seven(sentence):
-    return [True if 'a' in word.lower() else False for word in sentence.split()]
-def main_six(fruits):
-    return [True if fruit in ['apple','orange'] else False for fruit in fruits]
+def has_ap(fruits: list[str]) -> list[bool]:
+    return ["ap" in fruit for fruit in fruits]
 
-def main_five(fruits):
-    return [True if 'p'in fruit or 'l'in fruit or 'k'in fruit or 'r' in fruit else False for fruit in fruits]
-def main_four(fruits):
-    return [True if 'ap' in fruit else False for fruit in fruits]
-def main_three(fruits):
-    #  if 'a' = if it is a string!
-    #  'a' not in x = doesnt not contain a 'a'
-    return [x for x in fruits if 'a' and 'a' not in x]
-def main_two(fruits):
-    return [x for x in fruits if ('a' and 'e') not in x]
-def main_one(fruits):
-    return [x for x in fruits if 'a' not in x and 'e' not in x]
-def main_zero(numbers2):
-    #str(x)[-1] = last digit
-    return [x*x if int(str(x)[-1]) in [4,8] else 0 for x in numbers2 if (x % 2) == 0]
+
+def has_p_l_k_or_r(fruits: list[str]) -> list[bool]:
+    return [any(letter in fruit for letter in "plkr") for fruit in fruits]
+
+
+def is_apple_or_orange(fruits: list[str]) -> list[bool]:
+    return [fruit in ("apple", "orange") for fruit in fruits]
+
+
+def words_with_a(sentence: str) -> list[bool]:
+    return ["a" in word.lower() for word in sentence.split()]
+
+
+def double_even_digits(number: int) -> int:
+    doubled = [str(int(digit) * 2) for digit in str(number) if int(digit) % 2 == 0]
+    # int("") raises ValueError, which happens when there are no even digits
+    return int("".join(doubled) or "0")
+
+
+def next_even_digit(digits: str, index: int) -> int:
+    """Return the first even digit after position index, or 0 if there is none."""
+    return next((int(digit) for digit in digits[index + 1 :] if int(digit) % 2 == 0), 0)
+
+
+def add_next_even_digit(number: int) -> int:
+    digits = str(number)
+    sums = [
+        str(int(digit) + next_even_digit(digits, index))
+        for index, digit in enumerate(digits)
+        if int(digit) % 2 == 0
+    ]
+    return int("".join(sums) or "0")
+
+
+def main() -> None:
+    sentence = "the rocket came back from mars"
+    fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
+    numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 24, 30, 66]
+    long_number = 12341929457172840919283417162749501029384
+
+    exercises = [
+        (
+            "zero",
+            "for each even number, return its square if it ends in 4 or 8, otherwise 0",
+            square_evens_ending_in_4_or_8(numbers),
+        ),
+        (
+            "one",
+            "return the fruits with neither 'a' nor 'e'",
+            fruits_without_a_nor_e(fruits),
+        ),
+        (
+            "two",
+            "return the fruits that do not have both 'a' and 'e'",
+            fruits_without_both_a_and_e(fruits),
+        ),
+        ("three", "return the fruits without 'a'", fruits_without_a(fruits)),
+        ("four", "return True or False if the fruit has 'ap'", has_ap(fruits)),
+        ("five", "return True or False if the fruit has 'p', 'l', 'k' or 'r'", has_p_l_k_or_r(fruits)),
+        ("six", "return True or False if the fruit is an apple or an orange", is_apple_or_orange(fruits)),
+        ("seven", "return True or False if each word in the sentence has an 'a'", words_with_a(sentence)),
+        (
+            "eight",
+            "keep the even digits, double each one and join them into a number",
+            double_even_digits(long_number),
+        ),
+        (
+            "nine",
+            "add to each even digit the next even digit (0 if none) and join the sums",
+            add_next_even_digit(long_number),
+        ),
+    ]
+
+    for number, description, result in exercises:
+        print(f"Exercise {number}: {description}. The result is: {result}")
+
 
 if __name__ == "__main__":
-
-    sentence = 'the rocket came back from mars'
-    fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
-
-    numbers1 = range(10)
-    numbers2 = [1,2,3,4,5,6,7,8,9,10,20,24,30,66]
-    number3 = 12341929457172840919283417162749501029384
-
-    matrix = [[10, 20, 30],[40, 50, 60],[70, 80, 90]]
-
-    list_zero = main_zero(numbers2)
-    print(fr'Exercise zero: return a list with all pair numbers. In adition only return the ones that have a 4 or 8. If not replace with zero The result is : {list_zero}')
-    list_one = main_one(fruits)
-    print(fr'Exercise one: return a list with the fruits without a and e. If not replace with zero The result is : {list_one}')
-    list_two = main_two(fruits)
-    print(fr'Exercise two: return a list with the fruits without a and e at the same time. If not replace with zero The result is : {list_two}')
-    list_three = main_three(fruits)
-    print(fr'Exercise three: test')
-    list_four = main_four(fruits)
-    print(fr'Exercise four: return a list with True or False if the fruit has "ap". The result is : {list_four}')
-    list_five = main_five(fruits)
-    print(fr'Exercise five: return a list with True or False if the fruit has "p","l","k" or "r". The result is : {list_five}')
-    list_six = main_six(fruits)
-    print(fr'Exercise six: return a list with True or False if the fruit is an apple or an orange. The result is : {list_six}')
-    list_seven = main_seven(sentence)
-    print(fr'Exercise seven: return a list with True or False if the each word in the sentence has an lower "a". The result is : {list_seven}')
-    list_eight = main_eight(number3)
-    print(fr'Exercise eight: return a number with all the pair digits multiplied by two. The result is : {list_eight}')
-    list_nine = main_nine(number3)
-    print(fr'Exercise nine: return a number with all pair digits summed with the next pair digit. The result is : {list_nine}')
+    main()
